@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flags vs Green Flags</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .red-flag {
+            background-color: #ffebee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .green-flag {
+            background-color: #e8f5e8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flag-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flag-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .red-icon {
+            background-color: #e74c3c;
+        }
+
+        .green-icon {
+            background-color: #27ae60;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.3) saturate(1.5); }
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .voice-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .voice-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Red Flags vs Green Flags sa Relasyon</h1>
+
+        <!-- Main Table -->
+        <div class="section">
+            <table id="main-table">
+                <thead>
+                    <tr>
+                        <th>Mga Red Flags (Maling Tao)</th>
+                        <th>Mga Green Flags (Tamang Tao)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Pagiging bipolar">
+                            <span class="flag-icon red-icon">❌</span>
+                            Pagiging bipolar
+                        </td>
+                        <td class="green-flag flag-item" data-text="Hindi bipolar">
+                            <span class="flag-icon green-icon">✅</span>
+                            Hindi bipolar
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Bisexual/Lesbian/Tomboy">
+                            <span class="flag-icon red-icon">❌</span>
+                            Bisexual/Lesbian/Tomboy
+                        </td>
+                        <td class="green-flag flag-item" data-text="Nagpapaalam/nagliligawan">
+                            <span class="flag-icon green-icon">✅</span>
+                            Nagpapaalam/nagliligawan
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Hindi tanggap ng sorry">
+                            <span class="flag-icon red-icon">❌</span>
+                            Hindi tanggap ng sorry
+                        </td>
+                        <td class="green-flag flag-item" data-text="Tanggap ng sorry">
+                            <span class="flag-icon green-icon">✅</span>
+                            Tanggap ng sorry
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Ayaw may iba (jealous)">
+                            <span class="flag-icon red-icon">❌</span>
+                            Ayaw may iba (jealous)
+                        </td>
+                        <td class="green-flag flag-item" data-text="Walang rebound/ex">
+                            <span class="flag-icon green-icon">✅</span>
+                            Walang rebound/ex
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Walang komitment">
+                            <span class="flag-icon red-icon">❌</span>
+                            Walang komitment
+                        </td>
+                        <td class="green-flag flag-item" data-text="Tinutulungan ka">
+                            <span class="flag-icon green-icon">✅</span>
+                            Tinutulungan ka
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Maaga mag-move on">
+                            <span class="flag-icon red-icon">❌</span>
+                            Maaga mag-move on
+                        </td>
+                        <td class="green-flag flag-item" data-text="Mahal ka">
+                            <span class="flag-icon green-icon">✅</span>
+                            Mahal ka
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="May ex na nakipagbalikan">
+                            <span class="flag-icon red-icon">❌</span>
+                            May ex na nakipagbalikan
+                        </td>
+                        <td class="green-flag flag-item" data-text="Commitment-focused">
+                            <span class="flag-icon green-icon">✅</span>
+                            Commitment-focused
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Adultery/concubinage">
+                            <span class="flag-icon red-icon">❌</span>
+                            Adultery/concubinage
+                        </td>
+                        <td class="green-flag flag-item" data-text="Hindi stick sa '1 is to 1'">
+                            <span class="flag-icon green-icon">✅</span>
+                            Hindi stick sa "1 is to 1"
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Hindi loyal">
+                            <span class="flag-icon red-icon">❌</span>
+                            Hindi loyal
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Part 2 & Kwentong Mag-ex Table -->
+        <div class="section">
+            <h2>Part 2 & Kwentong Mag-ex</h2>
+            <table id="ex-story-table">
+                <thead>
+                    <tr>
+                        <th>Mga Red Flags</th>
+                        <th>Mga Green Flags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Monogamy → bigamy/adultery">
+                            <span class="flag-icon red-icon">❌</span>
+                            Monogamy → bigamy/adultery
+                        </td>
+                        <td class="green-flag flag-item" data-text="'Polygamy ('1-100 girlfriends') bilang solusyon'">
+                            <span class="flag-icon green-icon">✅</span>
+                            "Polygamy ('1-100 girlfriends') bilang solusyon"
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Madaling masira ang tiwala">
+                            <span class="flag-icon red-icon">❌</span>
+                            Madaling masira ang tiwala
+                        </td>
+                        <td class="green-flag flag-item" data-text="Open relationship">
+                            <span class="flag-icon green-icon">✅</span>
+                            Open relationship
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Selfish (hindi ready pero may iba)">
+                            <span class="flag-icon red-icon">❌</span>
+                            Selfish (hindi ready pero may iba)
+                        </td>
+                        <td class="green-flag flag-item" data-text="Move on kapag may third party">
+                            <span class="flag-icon green-icon">✅</span>
+                            Move on kapag may third party
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Medical Story Section -->
+        <div class="section">
+            <h2>Kwentong Medikal (Thyroid)</h2>
+            <p>Pinagtanggol ang polygamy dahil sa pinsala sa thyroid (papillary carcinoma).</p>
+            <p>Ipinaliwanag na kinailangan ng <strong>levothyroxine</strong> (gamot) tuwing 8 AM at breakfast sa 10:30 AM.</p>
+            
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/thyroid-medication/600/300.jpg" alt="Thyroid medication illustration" class="clickable-image">
+            </div>
+        </div>
+
+        <!-- Part 3-4 Table -->
+        <div class="section">
+            <h2>Red Flags Part 3-4</h2>
+            <table id="part3-table">
+                <thead>
+                    <tr>
+                        <th>Mga Red Flags</th>
+                        <th>Mga Green Flags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="red-flag flag-item" data-text="Monogamy, bigamy, adultery, ex na may third party">
+                            <span class="flag-icon red-icon">❌</span>
+                            Monogamy, bigamy, adultery, ex na may third party
+                        </td>
+                        <td class="green-flag flag-item" data-text="Polygamy, non-monogamy, open relationship">
+                            <span class="flag-icon green-icon">✅</span>
+                            Polygamy, non-monogamy, open relationship
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="section">
+            <h2>Konsklusyon</h2>
+            <p>Ang post ay nagpapakita ng <strong>matinding resentimento</strong> laban sa monogamy/bigamy dahil sa personal na trauhma (adultery, tiwala). Itinuturing ang <strong>polygamy</strong> bilang alternatibo upang maiwasan ang pagkabigo at pinsala sa kalusugan.</p>
+            <p>Gayunman, ang mga ideyang ito ay kontrobersiyal at hindi tradisyonal sa mga kultural na paniniwala sa Pilipinas.</p>
+            
+            <div class="note">
+                <strong>Note:</strong> Ang mga konsepto tulad ng polygamy at pagtutol sa monogamy ay hindi karaniwang tinatanggap sa lipunan at batas. Ang pag-unawa sa emosyonal na pinsala ay mahalaga, subalit ang mga solusyon ay dapat base sa respeto at konsensya.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Function to speak text
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language setting
+            utterance.rate = 0.9;     // Slightly slower rate for better understanding
+            utterance.pitch = 1.0;    // Normal pitch
+            
+            synth.speak(utterance);
+        }
+
+        // Add click event listeners to flag items
+        document.querySelectorAll('.flag-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Apply glow effect
+                this.classList.add('glow-effect');
+                
+                // Change colors repeatedly
+                let hue = 0;
+                const colorInterval = setInterval(() => {
+                    hue += 30;
+                    if (this.classList.contains('red-flag')) {
+                        this.style.backgroundColor = `hsl(${hue}, 70%, 90%)`;
+                    } else {
+                        this.style.backgroundColor = `hsl(${hue}, 70%, 90%)`;
+                    }
+                    
+                    if (hue >= 360) {
+                        clearInterval(colorInterval);
+                        // Reset after color cycle
+                        setTimeout(() => {
+                            this.classList.remove('glow-effect');
+                            if (this.classList.contains('red-flag')) {
+                                this.style.backgroundColor = '#ffebee';
+                            } else {
+                                this.style.backgroundColor = '#e8f5e8';
+                            }
+                        }, 2000);
+                    }
+                }, 200);
+                
+                // Speak the text
+                speakText(this.getAttribute('data-text'));
+            });
+        });
+
+        // Add click event listener to image
+        document.querySelector('.clickable-image').addEventListener('click', function() {
+            // Apply glow effect
+            this.classList.add('glow-effect');
+            
+            // Change image properties
+            let saturation = 100;
+            const imageInterval = setInterval(() => {
+                saturation += 20;
+                this.style.filter = `saturate(${saturation}%) brightness(1.2)`;
+                
+                if (saturation >= 200) {
+                    clearInterval(imageInterval);
+                    // Reset after effect
+                    setTimeout(() => {
+                        this.classList.remove('glow-effect');
+                        this.style.filter = 'none';
+                    }, 2000);
+                }
+            }, 200);
+            
+            // Speak description
+            speakText("Thyroid medication illustration showing levothyroxine pills");
+        });
+
+        // Add voice button functionality for each row
+        document.querySelectorAll('.flag-item').forEach(item => {
+            const btn = document.createElement('button');
+            btn.textContent = '🔊';
+            btn.className = 'voice-btn';
+            btn.title = 'Listen to voice';
+            
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent triggering the parent click
+                speakText(item.getAttribute('data-text'));
+            });
+            
+            item.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
